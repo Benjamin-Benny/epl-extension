@@ -25,13 +25,14 @@ make dev               # ingest once into ./out, then start the extension dev se
 
 ## Commands
 
-| Command      | What it does                                         |
-| ------------ | ---------------------------------------------------- |
-| `make dev`   | Run ingest once into `./out` and start the dev server |
-| `make test`  | Go tests + extension tests                           |
-| `make lint`  | golangci-lint + eslint + prettier check + type check |
-| `make fmt`   | Format Go and extension code                         |
-| `make build` | `backend/bin/ingest` + production extension zip      |
+| Command          | What it does                                          |
+| ---------------- | ----------------------------------------------------- |
+| `make dev`       | Run ingest once into `./out` and start the dev server |
+| `make test`      | Go tests + extension tests + contract validation      |
+| `make contracts` | Validate the golden files against the JSON schemas    |
+| `make lint`      | golangci-lint + eslint + prettier check + type check  |
+| `make fmt`       | Format Go and extension code                          |
+| `make build`     | `backend/bin/ingest` + production extension zip       |
 
 ## Layout
 

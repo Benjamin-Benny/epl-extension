@@ -1,0 +1,224 @@
+{
+  "teams": [
+    {
+      "slug": "arsenal",
+      "name": "Arsenal",
+      "shortName": "Arsenal",
+      "code": "ARS",
+      "colors": {
+        "primary": "#EF0107",
+        "secondary": "#FFFFFF",
+        "text": "#FFFFFF"
+      }
+    },
+    {
+      "slug": "aston-villa",
+      "name": "Aston Villa",
+      "shortName": "Aston Villa",
+      "code": "AVL",
+      "colors": {
+        "primary": "#670E36",
+        "secondary": "#95BFE5",
+        "text": "#FFFFFF"
+      }
+    },
+    {
+      "slug": "bournemouth",
+      "name": "AFC Bournemouth",
+      "shortName": "Bournemouth",
+      "code": "BOU",
+      "colors": {
+        "primary": "#DA291C",
+        "secondary": "#000000",
+        "text": "#FFFFFF"
+      }
+    },
+    {
+      "slug": "brentford",
+      "name": "Brentford",
+      "shortName": "Brentford",
+      "code": "BRE",
+      "colors": {
+        "primary": "#E30613",
+        "secondary": "#FFFFFF",
+        "text": "#FFFFFF"
+      }
+    },
+    {
+      "slug": "brighton",
+      "name": "Brighton & Hove Albion",
+      "shortName": "Brighton",
+      "code": "BHA",
+      "colors": {
+        "primary": "#0057B8",
+        "secondary": "#FFFFFF",
+        "text": "#FFFFFF"
+      }
+    },
+    {
+      "slug": "chelsea",
+      "name": "Chelsea",
+      "shortName": "Chelsea",
+      "code": "CHE",
+      "colors": {
+        "primary": "#034694",
+        "secondary": "#FFFFFF",
+        "text": "#FFFFFF"
+      }
+    },
+    {
+      "slug": "coventry",
+      "name": "Coventry City",
+      "shortName": "Coventry",
+      "code": "COV",
+      "colors": {
+        "primary": "#59CBE8",
+        "secondary": "#FFFFFF",
+        "text": "#00205B"
+      }
+    },
+    {
+      "slug": "crystal-palace",
+      "name": "Crystal Palace",
+      "shortName": "Crystal Palace",
+      "code": "CRY",
+      "colors": {
+        "primary": "#1B458F",
+        "secondary": "#C4122E",
+        "text": "#FFFFFF"
+      }
+    },
+    {
+      "slug": "everton",
+      "name": "Everton",
+      "shortName": "Everton",
+      "code": "EVE",
+      "colors": {
+        "primary": "#003399",
+        "secondary": "#FFFFFF",
+        "text": "#FFFFFF"
+      }
+    },
+    {
+      "slug": "fulham",
+      "name": "Fulham",
+      "shortName": "Fulham",
+      "code": "FUL",
+      "colors": {
+        "primary": "#FFFFFF",
+        "secondary": "#000000",
+        "text": "#000000"
+      }
+    },
+    {
+      "slug": "hull",
+      "name": "Hull City",
+      "shortName": "Hull",
+      "code": "HUL",
+      "colors": {
+        "primary": "#F5A12D",
+        "secondary": "#000000",
+        "text": "#000000"
+      }
+    },
+    {
+      "slug": "ipswich",
+      "name": "Ipswich Town",
+      "shortName": "Ipswich",
+      "code": "IPS",
+      "colors": {
+        "primary": "#0044A9",
+        "secondary": "#FFFFFF",
+        "text": "#FFFFFF"
+      }
+    },
+    {
+      "slug": "leeds",
+      "name": "Leeds United",
+      "shortName": "Leeds",
+      "code": "LEE",
+      "colors": {
+        "primary": "#FFFFFF",
+        "secondary": "#1D428A",
+        "text": "#1D428A"
+      }
+    },
+    {
+      "slug": "liverpool",
+      "name": "Liverpool",
+      "shortName": "Liverpool",
+      "code": "LIV",
+      "colors": {
+        "primary": "#C8102E",
+        "secondary": "#F6EB61",
+        "text": "#FFFFFF"
+      }
+    },
+    {
+      "slug": "man-city",
+      "name": "Manchester City",
+      "shortName": "Man City",
+      "code": "MCI",
+      "colors": {
+        "primary": "#6CABDD",
+        "secondary": "#1C2C5B",
+        "text": "#1C2C5B"
+      }
+    },
+    {
+      "slug": "man-utd",
+      "name": "Manchester United",
+      "shortName": "Man Utd",
+      "code": "MUN",
+      "colors": {
+        "primary": "#DA291C",
+        "secondary": "#FBE122",
+        "text": "#FFFFFF"
+      }
+    },
+    {
+      "slug": "newcastle",
+      "name": "Newcastle United",
+      "shortName": "Newcastle",
+      "code": "NEW",
+      "colors": {
+        "primary": "#241F20",
+        "secondary": "#FFFFFF",
+        "text": "#FFFFFF"
+      }
+    },
+    {
+      "slug": "nottingham-forest",
+      "name": "Nottingham Forest",
+      "shortName": "Nott'm Forest",
+      "code": "NFO",
+      "colors": {
+        "primary": "#DD0000",
+        "secondary": "#FFFFFF",
+        "text": "#FFFFFF"
+      }
+    },
+    {
+      "slug": "sunderland",
+      "name": "Sunderland",
+      "shortName": "Sunderland",
+      "code": "SUN",
+      "colors": {
+        "primary": "#EB172B",
+        "secondary": "#FFFFFF",
+        "text": "#FFFFFF"
+      }
+    },
+    {
+      "slug": "tottenham",
+      "name": "Tottenham Hotspur",
+      "shortName": "Spurs",
+      "code": "TOT",
+      "colors": {
+        "primary": "#FFFFFF",
+        "secondary": "#132257",
+        "text": "#132257"
+      }
+    }
+  ]
+}

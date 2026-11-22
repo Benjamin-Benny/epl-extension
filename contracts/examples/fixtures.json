@@ -1,0 +1,181 @@
+{
+  "matches": [
+    {
+      "id": "epl-2026-27-brighton-ipswich",
+      "utcKickoff": "2026-11-21T12:30:00Z",
+      "status": "finished",
+      "matchday": 12,
+      "home": "brighton",
+      "away": "ipswich",
+      "venue": "American Express Stadium",
+      "score": {
+        "home": 2,
+        "away": 2
+      }
+    },
+    {
+      "id": "epl-2026-27-arsenal-fulham",
+      "utcKickoff": "2026-11-21T15:00:00Z",
+      "status": "finished",
+      "matchday": 12,
+      "home": "arsenal",
+      "away": "fulham",
+      "venue": "Emirates Stadium",
+      "score": {
+        "home": 3,
+        "away": 1
+      }
+    },
+    {
+      "id": "epl-2026-27-liverpool-newcastle",
+      "utcKickoff": "2026-11-21T15:00:00Z",
+      "status": "finished",
+      "matchday": 12,
+      "home": "liverpool",
+      "away": "newcastle",
+      "venue": "Anfield",
+      "score": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": "epl-2026-27-tottenham-hull",
+      "utcKickoff": "2026-11-21T15:00:00Z",
+      "status": "finished",
+      "matchday": 12,
+      "home": "tottenham",
+      "away": "hull",
+      "venue": "Tottenham Hotspur Stadium",
+      "score": {
+        "home": 3,
+        "away": 1
+      }
+    },
+    {
+      "id": "epl-2026-27-everton-brentford",
+      "utcKickoff": "2026-11-21T17:30:00Z",
+      "status": "finished",
+      "matchday": 12,
+      "home": "everton",
+      "away": "brentford",
+      "venue": "Hill Dickinson Stadium",
+      "score": {
+        "home": 1,
+        "away": 1
+      }
+    },
+    {
+      "id": "epl-2026-27-aston-villa-coventry",
+      "utcKickoff": "2026-11-22T14:00:00Z",
+      "status": "finished",
+      "matchday": 12,
+      "home": "aston-villa",
+      "away": "coventry",
+      "venue": "Villa Park",
+      "score": {
+        "home": 1,
+        "away": 0
+      }
+    },
+    {
+      "id": "epl-2026-27-leeds-chelsea",
+      "utcKickoff": "2026-11-22T14:00:00Z",
+      "status": "postponed",
+      "matchday": 12,
+      "home": "leeds",
+      "away": "chelsea",
+      "venue": "Elland Road",
+      "score": null
+    },
+    {
+      "id": "epl-2026-27-bournemouth-nottingham-forest",
+      "utcKickoff": "2026-11-22T16:30:00Z",
+      "status": "finished",
+      "matchday": 12,
+      "home": "bournemouth",
+      "away": "nottingham-forest",
+      "venue": "Vitality Stadium",
+      "score": {
+        "home": 0,
+        "away": 1
+      }
+    },
+    {
+      "id": "epl-2026-27-man-city-man-utd",
+      "utcKickoff": "2026-11-23T19:30:00Z",
+      "status": "live",
+      "matchday": 12,
+      "home": "man-city",
+      "away": "man-utd",
+      "venue": "Etihad Stadium",
+      "score": {
+        "home": 2,
+        "away": 1
+      }
+    },
+    {
+      "id": "epl-2026-27-sunderland-crystal-palace",
+      "utcKickoff": "2026-11-23T20:00:00Z",
+      "status": "paused",
+      "matchday": 12,
+      "home": "sunderland",
+      "away": "crystal-palace",
+      "venue": "Stadium of Light",
+      "score": {
+        "home": 0,
+        "away": 0
+      }
+    },
+    {
+      "id": "epl-2026-27-ipswich-fulham",
+      "utcKickoff": "2026-11-28T12:30:00Z",
+      "status": "scheduled",
+      "matchday": 13,
+      "home": "ipswich",
+      "away": "fulham",
+      "venue": "Portman Road",
+      "score": null
+    },
+    {
+      "id": "epl-2026-27-arsenal-newcastle",
+      "utcKickoff": "2026-11-28T15:00:00Z",
+      "status": "cancelled",
+      "matchday": 13,
+      "home": "arsenal",
+      "away": "newcastle",
+      "venue": "Emirates Stadium",
+      "score": null
+    },
+    {
+      "id": "epl-2026-27-tottenham-brighton",
+      "utcKickoff": "2026-11-28T15:00:00Z",
+      "status": "scheduled",
+      "matchday": 13,
+      "home": "tottenham",
+      "away": "brighton",
+      "venue": "Tottenham Hotspur Stadium",
+      "score": null
+    },
+    {
+      "id": "epl-2026-27-everton-hull",
+      "utcKickoff": "2026-11-29T14:00:00Z",
+      "status": "scheduled",
+      "matchday": 13,
+      "home": "everton",
+      "away": "hull",
+      "venue": "Hill Dickinson Stadium",
+      "score": null
+    },
+    {
+      "id": "epl-2026-27-liverpool-coventry",
+      "utcKickoff": "2026-11-30T20:00:00Z",
+      "status": "scheduled",
+      "matchday": 13,
+      "home": "liverpool",
+      "away": "coventry",
+      "venue": null,
+      "score": null
+    }
+  ]
+}

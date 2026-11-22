@@ -1,0 +1,58 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Fixtures",
+  "description": "Served at /v1/{competition}/fixtures.json. Matches from the last 7 days and the next 30 days, sorted by kickoff ascending.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["matches"],
+  "properties": {
+    "matches": { "type": "array", "items": { "$ref": "#/$defs/match" } }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "utcDateTime": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}T\\d{2}:\\d{2}:\\d{2}(\\.\\d+)?Z$"
+    },
+    "match": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "utcKickoff", "status", "matchday", "home", "away", "venue", "score"],
+      "properties": {
+        "id": { "$ref": "#/$defs/slug", "description": "Our stable match ID, unique within a competition season. Opaque to clients." },
+        "utcKickoff": { "$ref": "#/$defs/utcDateTime" },
+        "status": {
+          "enum": ["scheduled", "live", "paused", "finished", "postponed", "cancelled"],
+          "description": "paused means half-time or another stoppage in a match that has started."
+        },
+        "matchday": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "League round. null for matches without a round (e.g. cup knockouts)."
+        },
+        "home": { "$ref": "#/$defs/slug", "description": "Team slug, see teams.json." },
+        "away": { "$ref": "#/$defs/slug", "description": "Team slug, see teams.json." },
+        "venue": { "type": ["string", "null"], "minLength": 1 },
+        "score": {
+          "description": "Current or final score. null until the match starts, and for postponed or cancelled matches.",
+          "oneOf": [
+            { "type": "null" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["home", "away"],
+              "properties": {
+                "home": { "type": "integer", "minimum": 0 },
+                "away": { "type": "integer", "minimum": 0 }
+              }
+            }
+          ]
+        }
+      },
+      "if": { "properties": { "status": { "enum": ["live", "paused", "finished"] } } },
+      "then": { "properties": { "score": { "type": "object" } } },
+      "else": { "properties": { "score": { "type": "null" } } }
+    }
+  }
+}

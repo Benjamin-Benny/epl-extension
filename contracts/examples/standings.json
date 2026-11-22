@@ -1,0 +1,384 @@
+{
+  "rows": [
+    {
+      "position": 1,
+      "team": "newcastle",
+      "played": 12,
+      "won": 9,
+      "drawn": 2,
+      "lost": 1,
+      "goalsFor": 24,
+      "goalsAgainst": 12,
+      "goalDifference": 12,
+      "points": 29,
+      "form": [
+        "W",
+        "W",
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "position": 2,
+      "team": "man-utd",
+      "played": 11,
+      "won": 8,
+      "drawn": 2,
+      "lost": 1,
+      "goalsFor": 23,
+      "goalsAgainst": 7,
+      "goalDifference": 16,
+      "points": 26,
+      "form": [
+        "D",
+        "W",
+        "W",
+        "D",
+        "W"
+      ]
+    },
+    {
+      "position": 3,
+      "team": "arsenal",
+      "played": 12,
+      "won": 7,
+      "drawn": 5,
+      "lost": 0,
+      "goalsFor": 26,
+      "goalsAgainst": 14,
+      "goalDifference": 12,
+      "points": 26,
+      "form": [
+        "D",
+        "D",
+        "D",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "position": 4,
+      "team": "chelsea",
+      "played": 11,
+      "won": 8,
+      "drawn": 1,
+      "lost": 2,
+      "goalsFor": 24,
+      "goalsAgainst": 13,
+      "goalDifference": 11,
+      "points": 25,
+      "form": [
+        "W",
+        "D",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "position": 5,
+      "team": "tottenham",
+      "played": 12,
+      "won": 7,
+      "drawn": 2,
+      "lost": 3,
+      "goalsFor": 22,
+      "goalsAgainst": 14,
+      "goalDifference": 8,
+      "points": 23,
+      "form": [
+        "W",
+        "L",
+        "W",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "position": 6,
+      "team": "liverpool",
+      "played": 12,
+      "won": 6,
+      "drawn": 4,
+      "lost": 2,
+      "goalsFor": 20,
+      "goalsAgainst": 12,
+      "goalDifference": 8,
+      "points": 22,
+      "form": [
+        "D",
+        "W",
+        "D",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "position": 7,
+      "team": "man-city",
+      "played": 11,
+      "won": 6,
+      "drawn": 1,
+      "lost": 4,
+      "goalsFor": 21,
+      "goalsAgainst": 12,
+      "goalDifference": 9,
+      "points": 19,
+      "form": [
+        "D",
+        "L",
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "position": 8,
+      "team": "brighton",
+      "played": 12,
+      "won": 5,
+      "drawn": 3,
+      "lost": 4,
+      "goalsFor": 19,
+      "goalsAgainst": 15,
+      "goalDifference": 4,
+      "points": 18,
+      "form": [
+        "L",
+        "L",
+        "W",
+        "W",
+        "D"
+      ]
+    },
+    {
+      "position": 9,
+      "team": "leeds",
+      "played": 11,
+      "won": 5,
+      "drawn": 2,
+      "lost": 4,
+      "goalsFor": 16,
+      "goalsAgainst": 19,
+      "goalDifference": -3,
+      "points": 17,
+      "form": [
+        "D",
+        "W",
+        "W",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "position": 10,
+      "team": "aston-villa",
+      "played": 12,
+      "won": 4,
+      "drawn": 5,
+      "lost": 3,
+      "goalsFor": 12,
+      "goalsAgainst": 15,
+      "goalDifference": -3,
+      "points": 17,
+      "form": [
+        "D",
+        "D",
+        "W",
+        "L",
+        "W"
+      ]
+    },
+    {
+      "position": 11,
+      "team": "nottingham-forest",
+      "played": 12,
+      "won": 5,
+      "drawn": 1,
+      "lost": 6,
+      "goalsFor": 14,
+      "goalsAgainst": 15,
+      "goalDifference": -1,
+      "points": 16,
+      "form": [
+        "W",
+        "L",
+        "L",
+        "W",
+        "W"
+      ]
+    },
+    {
+      "position": 12,
+      "team": "bournemouth",
+      "played": 12,
+      "won": 4,
+      "drawn": 3,
+      "lost": 5,
+      "goalsFor": 19,
+      "goalsAgainst": 22,
+      "goalDifference": -3,
+      "points": 15,
+      "form": [
+        "D",
+        "W",
+        "L",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "position": 13,
+      "team": "crystal-palace",
+      "played": 11,
+      "won": 3,
+      "drawn": 3,
+      "lost": 5,
+      "goalsFor": 18,
+      "goalsAgainst": 18,
+      "goalDifference": 0,
+      "points": 12,
+      "form": [
+        "D",
+        "L",
+        "W",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "position": 14,
+      "team": "sunderland",
+      "played": 11,
+      "won": 4,
+      "drawn": 0,
+      "lost": 7,
+      "goalsFor": 13,
+      "goalsAgainst": 19,
+      "goalDifference": -6,
+      "points": 12,
+      "form": [
+        "L",
+        "W",
+        "L",
+        "W",
+        "L"
+      ]
+    },
+    {
+      "position": 15,
+      "team": "coventry",
+      "played": 12,
+      "won": 3,
+      "drawn": 2,
+      "lost": 7,
+      "goalsFor": 19,
+      "goalsAgainst": 28,
+      "goalDifference": -9,
+      "points": 11,
+      "form": [
+        "L",
+        "W",
+        "L",
+        "D",
+        "L"
+      ]
+    },
+    {
+      "position": 16,
+      "team": "brentford",
+      "played": 12,
+      "won": 2,
+      "drawn": 4,
+      "lost": 6,
+      "goalsFor": 10,
+      "goalsAgainst": 17,
+      "goalDifference": -7,
+      "points": 10,
+      "form": [
+        "D",
+        "W",
+        "L",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "position": 17,
+      "team": "everton",
+      "played": 12,
+      "won": 2,
+      "drawn": 3,
+      "lost": 7,
+      "goalsFor": 11,
+      "goalsAgainst": 20,
+      "goalDifference": -9,
+      "points": 9,
+      "form": [
+        "L",
+        "L",
+        "D",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "position": 18,
+      "team": "ipswich",
+      "played": 12,
+      "won": 2,
+      "drawn": 2,
+      "lost": 8,
+      "goalsFor": 12,
+      "goalsAgainst": 22,
+      "goalDifference": -10,
+      "points": 8,
+      "form": [
+        "D",
+        "L",
+        "W",
+        "L",
+        "D"
+      ]
+    },
+    {
+      "position": 19,
+      "team": "hull",
+      "played": 12,
+      "won": 2,
+      "drawn": 2,
+      "lost": 8,
+      "goalsFor": 11,
+      "goalsAgainst": 23,
+      "goalDifference": -12,
+      "points": 8,
+      "form": [
+        "D",
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    },
+    {
+      "position": 20,
+      "team": "fulham",
+      "played": 12,
+      "won": 1,
+      "drawn": 1,
+      "lost": 10,
+      "goalsFor": 8,
+      "goalsAgainst": 25,
+      "goalDifference": -17,
+      "points": 4,
+      "form": [
+        "L",
+        "L",
+        "L",
+        "L",
+        "L"
+      ]
+    }
+  ]
+}

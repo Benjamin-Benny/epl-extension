@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Teams",
+  "description": "Served at /v1/{competition}/teams.json. Our own team data (names, codes, colours), maintained in the backend, never copied from a provider.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["teams"],
+  "properties": {
+    "teams": { "type": "array", "items": { "$ref": "#/$defs/team" } }
+  },
+  "$defs": {
+    "hexColor": { "type": "string", "pattern": "^#[0-9A-F]{6}$", "description": "Uppercase 6-digit hex, e.g. #EF0107." },
+    "team": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["slug", "name", "shortName", "code", "colors"],
+      "properties": {
+        "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$", "description": "Our stable team ID. Never changes once published." },
+        "name": { "type": "string", "minLength": 1, "description": "e.g. Manchester City" },
+        "shortName": { "type": "string", "minLength": 1, "description": "e.g. Man City" },
+        "code": { "type": "string", "pattern": "^[A-Z]{3}$", "description": "e.g. MCI" },
+        "colors": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["primary", "secondary", "text"],
+          "properties": {
+            "primary": { "$ref": "#/$defs/hexColor" },
+            "secondary": { "$ref": "#/$defs/hexColor" },
+            "text": { "$ref": "#/$defs/hexColor", "description": "Readable text colour on a primary background." }
+          }
+        }
+      }
+    }
+  }
+}

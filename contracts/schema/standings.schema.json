@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Standings",
+  "description": "Served at /v1/{competition}/standings.json. The league table, ordered by position ascending.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["rows"],
+  "properties": {
+    "rows": { "type": "array", "items": { "$ref": "#/$defs/row" } }
+  },
+  "$defs": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "count": { "type": "integer", "minimum": 0 },
+    "row": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "position", "team", "played", "won", "drawn", "lost",
+        "goalsFor", "goalsAgainst", "goalDifference", "points", "form"
+      ],
+      "properties": {
+        "position": { "type": "integer", "minimum": 1 },
+        "team": { "$ref": "#/$defs/slug", "description": "Team slug, see teams.json." },
+        "played": { "$ref": "#/$defs/count" },
+        "won": { "$ref": "#/$defs/count" },
+        "drawn": { "$ref": "#/$defs/count" },
+        "lost": { "$ref": "#/$defs/count" },
+        "goalsFor": { "$ref": "#/$defs/count" },
+        "goalsAgainst": { "$ref": "#/$defs/count" },
+        "goalDifference": { "type": "integer" },
+        "points": { "type": "integer", "description": "Integer, not a count: point deductions can make it negative." },
+        "form": {
+          "description": "Up to the last 5 results, oldest first (the last item is the most recent match). null if the provider has no form data.",
+          "type": ["array", "null"],
+          "maxItems": 5,
+          "items": { "enum": ["W", "D", "L"] }
+        }
+      }
+    }
+  }
+}
