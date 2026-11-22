@@ -42,7 +42,7 @@ func run(ctx context.Context, logger *slog.Logger, args []string) error {
 		return err
 	}
 
-	logger.Info("ingest starting", "mode", cfg.Mode, "out", cfg.OutDir, "interval", cfg.Interval.String())
+	logger.Info("ingest starting", "mode", cfg.Mode, "publish", cfg.PublishTarget, "interval", cfg.Interval.String())
 	if cfg.Mode == config.ModeOnce {
 		return cycle(ctx, logger, in)
 	}
@@ -80,9 +80,16 @@ func newIngester(cfg config.Config, opts footballdata.Options, now func() time.T
 	}
 	return &ingest.Ingester{
 		Provider:    footballdata.New(cfg.FootballDataToken, reg.SlugsByProviderID("footballdata"), opts),
-		Publisher:   publish.FS{Root: cfg.OutDir},
+		Publisher:   newPublisher(cfg),
 		Teams:       reg.Contract(),
 		Competition: ingest.Competition{ID: provider.EPL, Name: "Premier League"},
 		Now:         now,
 	}, nil
+}
+
+func newPublisher(cfg config.Config) publish.Publisher {
+	if cfg.PublishTarget == config.PublishS3 {
+		return publish.NewS3(publish.S3Config(cfg.S3))
+	}
+	return publish.FS{Root: cfg.OutDir}
 }

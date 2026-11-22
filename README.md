@@ -34,7 +34,7 @@ make dev               # ingest once into ./out, then start the extension dev se
 | `make contracts`   | Validate golden files and a fake-provider ingest run |
 | `make lint`        | golangci-lint + eslint + prettier check + type check |
 | `make fmt`         | Format Go and extension code                         |
-| `make build`       | `backend/bin/ingest` + production extension zip      |
+| `make build`       | Ingest binary + store zip (see Production below)     |
 
 ## Layout
 
@@ -42,3 +42,30 @@ make dev               # ingest once into ./out, then start the extension dev se
 - `extension/`: WXT + React + TypeScript new-tab extension
 - `contracts/`: JSON schemas and golden examples (the data contract)
 - `prompts/`: Claude Code task prompts, by phase
+
+## Production
+
+The ingest worker runs on GitHub Actions every 15 minutes
+([`.github/workflows/ingest.yml`](.github/workflows/ingest.yml)) and publishes to a public
+Cloudflare R2 bucket. It needs these repository secrets: `FOOTBALL_DATA_TOKEN`,
+`R2_ENDPOINT`, `R2_BUCKET`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`. Run it by hand from
+the Actions tab (Ingest → Run workflow).
+
+Build the store-ready extension with the public data URL baked in:
+
+```bash
+make build WXT_DATA_BASE_URL=https://pub-xxxx.r2.dev/v1
+```
+
+The zip lands in `extension/.output/`. To try it first, load
+`extension/.output/chrome-mv3/` unpacked from `chrome://extensions` (Developer mode → Load
+unpacked).
+
+Check the published files:
+
+```bash
+curl -sI -H 'Origin: chrome-extension://test' https://pub-xxxx.r2.dev/v1/epl/meta.json
+```
+
+Expect `content-type: application/json`, `cache-control: public, max-age=300,
+stale-while-revalidate=3600` and `access-control-allow-origin: *`.

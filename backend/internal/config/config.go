@@ -6,6 +6,8 @@ import (
 	"fmt"
 	"io"
 	"net/url"
+	"slices"
+	"strings"
 	"time"
 )
 
@@ -18,6 +20,25 @@ const (
 	// ModeLoop runs ingests until the process is signalled to stop.
 	ModeLoop Mode = "loop"
 )
+
+// PublishTarget selects where published files go.
+type PublishTarget string
+
+const (
+	// PublishFS writes files under OutDir (dev).
+	PublishFS PublishTarget = "fs"
+	// PublishS3 uploads files to an S3-compatible bucket such as Cloudflare R2 (prod).
+	PublishS3 PublishTarget = "s3"
+)
+
+// S3 is the bucket configuration used when PublishTarget is PublishS3.
+type S3 struct {
+	Endpoint        string
+	Region          string
+	Bucket          string
+	AccessKeyID     string
+	SecretAccessKey string
+}
 
 const (
 	defaultInterval = 15 * time.Minute
@@ -32,6 +53,8 @@ type Config struct {
 	// FootballDataBaseURL overrides the API base URL; empty means the provider default.
 	FootballDataBaseURL string
 	FootballDataToken   string
+	PublishTarget       PublishTarget
+	S3                  S3 // set only when PublishTarget is PublishS3
 }
 
 // Load parses command-line args (without the program name) and reads the
@@ -85,11 +108,55 @@ func Load(args []string, getenv func(string) string) (Config, error) {
 		}
 	}
 
+	target, s3cfg, err := loadPublish(getenv)
+	if err != nil {
+		return Config{}, err
+	}
+
 	return Config{
 		Mode:                mode,
 		OutDir:              *out,
 		Interval:            interval,
 		FootballDataBaseURL: baseURL,
 		FootballDataToken:   token,
+		PublishTarget:       target,
+		S3:                  s3cfg,
 	}, nil
+}
+
+func loadPublish(getenv func(string) string) (PublishTarget, S3, error) {
+	switch target := PublishTarget(getenv("PUBLISH_TARGET")); target {
+	case "", PublishFS:
+		return PublishFS, S3{}, nil
+	case PublishS3:
+		cfg := S3{
+			Endpoint:        getenv("S3_ENDPOINT"),
+			Region:          getenv("S3_REGION"),
+			Bucket:          getenv("S3_BUCKET"),
+			AccessKeyID:     getenv("S3_ACCESS_KEY_ID"),
+			SecretAccessKey: getenv("S3_SECRET_ACCESS_KEY"),
+		}
+		if cfg.Region == "" {
+			cfg.Region = "auto"
+		}
+		var missing []string
+		for name, v := range map[string]string{
+			"S3_ENDPOINT": cfg.Endpoint, "S3_BUCKET": cfg.Bucket,
+			"S3_ACCESS_KEY_ID": cfg.AccessKeyID, "S3_SECRET_ACCESS_KEY": cfg.SecretAccessKey,
+		} {
+			if v == "" {
+				missing = append(missing, name)
+			}
+		}
+		if len(missing) > 0 {
+			slices.Sort(missing)
+			return "", S3{}, fmt.Errorf("PUBLISH_TARGET=s3 needs %s", strings.Join(missing, ", "))
+		}
+		if u, err := url.Parse(cfg.Endpoint); err != nil || u.Scheme != "https" || u.Host == "" {
+			return "", S3{}, fmt.Errorf("S3_ENDPOINT %q must be an https URL", cfg.Endpoint)
+		}
+		return PublishS3, cfg, nil
+	default:
+		return "", S3{}, fmt.Errorf("PUBLISH_TARGET must be fs or s3, got %q", target)
+	}
 }

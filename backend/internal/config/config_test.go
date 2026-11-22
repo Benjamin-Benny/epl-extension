@@ -18,7 +18,10 @@ func TestLoad(t *testing.T) {
 		{
 			name: "once with defaults",
 			args: []string{"--once"},
-			want: Config{Mode: ModeOnce, OutDir: "out", Interval: 15 * time.Minute, FootballDataToken: "secret"},
+			want: Config{
+				Mode: ModeOnce, OutDir: "out", Interval: 15 * time.Minute,
+				FootballDataToken: "secret", PublishTarget: PublishFS,
+			},
 		},
 		{
 			name: "loop with custom out, interval and base url",
@@ -30,7 +33,38 @@ func TestLoad(t *testing.T) {
 			want: Config{
 				Mode: ModeLoop, OutDir: "/tmp/data", Interval: 5 * time.Minute,
 				FootballDataBaseURL: "http://localhost:9999/v4", FootballDataToken: "secret",
+				PublishTarget: PublishFS,
 			},
+		},
+		{
+			name: "s3 target",
+			args: []string{"--once"},
+			env: map[string]string{
+				"PUBLISH_TARGET":       "s3",
+				"S3_ENDPOINT":          "https://acct.r2.cloudflarestorage.com",
+				"S3_BUCKET":            "matchday",
+				"S3_ACCESS_KEY_ID":     "id",
+				"S3_SECRET_ACCESS_KEY": "key",
+			},
+			want: Config{
+				Mode: ModeOnce, OutDir: "out", Interval: 15 * time.Minute,
+				FootballDataToken: "secret", PublishTarget: PublishS3,
+				S3: S3{
+					Endpoint: "https://acct.r2.cloudflarestorage.com", Region: "auto",
+					Bucket: "matchday", AccessKeyID: "id", SecretAccessKey: "key",
+				},
+			},
+		},
+		{name: "unknown target", args: []string{"--once"}, env: map[string]string{"PUBLISH_TARGET": "ftp"}, wantErr: true},
+		{name: "s3 missing settings", args: []string{"--once"}, env: map[string]string{"PUBLISH_TARGET": "s3"}, wantErr: true},
+		{
+			name: "s3 plain http endpoint",
+			args: []string{"--once"},
+			env: map[string]string{
+				"PUBLISH_TARGET": "s3", "S3_ENDPOINT": "http://acct.r2.cloudflarestorage.com",
+				"S3_BUCKET": "b", "S3_ACCESS_KEY_ID": "id", "S3_SECRET_ACCESS_KEY": "key",
+			},
+			wantErr: true,
 		},
 		{name: "both modes", args: []string{"--once", "--loop"}, wantErr: true},
 		{name: "no mode", args: nil, wantErr: true},

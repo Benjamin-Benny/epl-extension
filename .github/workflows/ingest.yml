@@ -1,0 +1,46 @@
+name: Ingest
+
+# Fetches Premier League data and publishes it to Cloudflare R2.
+#
+# GitHub's scheduled runs can start late (often by several minutes under load), and
+# GitHub pauses schedules on repos with no activity for 60 days. That is fine for data
+# that changes every 15 minutes. Phase 3a (live scores) moves the worker's --loop mode
+# to an always-on host; the binary already supports both modes.
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Never run two ingests at once; a queued run waits for the current one.
+concurrency:
+  group: ingest
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - name: Build
+        working-directory: backend
+        run: go build -o bin/ingest ./cmd/ingest
+      # The worker validates the data and exits non-zero without publishing if it is
+      # bad, which fails this run (GitHub emails the repo owner on failure).
+      - name: Ingest once and publish to R2
+        working-directory: backend
+        run: ./bin/ingest --once
+        env:
+          PUBLISH_TARGET: s3
+          FOOTBALL_DATA_TOKEN: ${{ secrets.FOOTBALL_DATA_TOKEN }}
+          S3_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          S3_BUCKET: ${{ secrets.R2_BUCKET }}
+          S3_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          S3_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
