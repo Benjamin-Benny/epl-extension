@@ -5,9 +5,9 @@ Read `CLAUDE.md` and `contracts/README.md` first. The contract types already exi
 
 ## Goal
 
-`go run ./cmd/ingest --once --out ./out` fetches Premier League fixtures and standings
-from football-data.org, normalizes them to our contract, and writes
-`out/v1/epl/{meta,fixtures,standings,teams}.json`.
+`go run ./cmd/ingest --once --out ../out` (from `backend/`) fetches Premier League fixtures
+and standings from football-data.org, normalizes them to our contract, and writes
+`out/v1/epl/{meta,fixtures,standings,teams}.json` under the repo-root `out/`.
 
 ## Design
 
@@ -61,7 +61,7 @@ prompts and phases).
 
 ## Definition of done
 
-- With `.env` set, `make ingest-once` writes the four files to `./out/v1/epl/` with real data.
+- With `.env` set, `make ingest-once` writes the four files to the repo-root `out/v1/epl/` with real data.
 - `make test` and `make lint` pass. Show me a sample of `fixtures.json` from a real run.
 
 Commit: `feat(backend): ingest worker with football-data.org provider`

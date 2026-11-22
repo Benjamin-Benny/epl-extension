@@ -1,0 +1,34 @@
+# macOS
+.DS_Store
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+
+# Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Extension build output
+extension/.output/
+extension/.wxt/
+coverage/
+
+# Backend build output
+backend/bin/
+
+# Ingest output (dev)
+out/
+
+# Packaged extension artifacts
+*.zip
+*.crx
+*.pem
+
+# Logs / env
+*.log
+.env
+.env.local

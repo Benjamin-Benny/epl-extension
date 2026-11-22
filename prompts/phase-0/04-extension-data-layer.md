@@ -12,7 +12,7 @@ real design. The point is that the data flow is solid.
 ## Data layer (`src/data/`)
 
 - `config.ts`: reads the data base URL from a WXT/Vite env var at build time. Dev points
-  at a local static server serving `../backend/out` (add `make serve-data` using a
+  at a local static server serving the repo-root `out/` (add `make serve-data` using a
   one-line static server that sets the CORS header).
 - `client.ts`: `fetchJson(path, schema)` with an `AbortController` timeout (5s), checks
   the status, parses with zod, and returns a typed `Result` (`{ ok: true, data } | { ok:
