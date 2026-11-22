@@ -6,12 +6,12 @@ E2E_OUT := $(OUT)/test-run
 
 # Load secrets and settings from .env when present (CI sets them as env vars instead).
 -include .env
-export FOOTBALL_DATA_TOKEN FOOTBALL_DATA_BASE_URL INGEST_INTERVAL
+export FOOTBALL_DATA_TOKEN FOOTBALL_DATA_BASE_URL INGEST_INTERVAL WXT_DATA_BASE_URL
 
-.PHONY: help dev ingest-once test contracts lint fmt build install
+.PHONY: help dev serve-data ingest-once test contracts lint fmt build install
 
 help: ## List targets
-	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
+	@grep -hE '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
 
 # Reinstall extension deps whenever the lockfile or package.json changes.
 $(EXT)/node_modules/.modules.yaml: $(EXT)/package.json $(EXT)/pnpm-lock.yaml
@@ -20,8 +20,11 @@ $(EXT)/node_modules/.modules.yaml: $(EXT)/package.json $(EXT)/pnpm-lock.yaml
 
 install: $(EXT)/node_modules/.modules.yaml ## Install extension dependencies
 
-dev: ingest-once ## Run ingest once into ./out, then start the extension dev server
-	pnpm -C $(EXT) dev
+dev: ingest-once ## Ingest once into ./out, then serve it and start the extension dev server
+	@trap 'kill 0' EXIT; $(MAKE) --no-print-directory serve-data & pnpm -C $(EXT) dev
+
+serve-data: install ## Serve ./out on :8787 with CORS, no caching (what the dev extension reads)
+	pnpm -C $(EXT) exec http-server $(OUT) -p 8787 --cors -c-1 -s
 
 ingest-once: install ## Fetch real data into ./out/v1/epl and validate it against the schemas
 	cd backend && go run ./cmd/ingest --once --out $(OUT)

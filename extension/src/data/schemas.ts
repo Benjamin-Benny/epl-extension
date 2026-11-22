@@ -1,11 +1,12 @@
 // Zod mirror of contracts/schema (v1). Objects are not strict on purpose: v1 only grows
 // additively, so an older extension must accept files that carry new fields.
-import { z } from 'zod';
+// Uses zod/mini (same validation, tree-shakable) to keep the new tab bundle small.
+import { z } from 'zod/mini';
 
-const slug = z.string().regex(/^[a-z0-9]+(-[a-z0-9]+)*$/);
+const slug = z.string().check(z.regex(/^[a-z0-9]+(-[a-z0-9]+)*$/));
 const utcDateTime = z.iso.datetime();
-const count = z.int().nonnegative();
-const hexColor = z.string().regex(/^#[0-9A-F]{6}$/);
+const count = z.int().check(z.nonnegative());
+const hexColor = z.string().check(z.regex(/^#[0-9A-F]{6}$/));
 
 const fileInfoSchema = z.object({ updatedAt: utcDateTime });
 
@@ -13,11 +14,11 @@ export const metaSchema = z.object({
   schemaVersion: z.literal(1),
   competition: z.object({
     id: slug,
-    name: z.string().min(1),
-    season: z.string().regex(/^\d{4}-\d{2}$/),
+    name: z.string().check(z.minLength(1)),
+    season: z.string().check(z.regex(/^\d{4}-\d{2}$/)),
   }),
   generatedAt: utcDateTime,
-  source: z.string().min(1),
+  source: z.string().check(z.minLength(1)),
   files: z.object({
     fixtures: fileInfoSchema,
     standings: fileInfoSchema,
@@ -40,11 +41,11 @@ export const matchSchema = z.object({
   id: slug,
   utcKickoff: utcDateTime,
   status: matchStatusSchema,
-  matchday: z.int().positive().nullable(),
+  matchday: z.nullable(z.int().check(z.positive())),
   home: slug,
   away: slug,
-  venue: z.string().min(1).nullable(),
-  score: scoreSchema.nullable(),
+  venue: z.nullable(z.string().check(z.minLength(1))),
+  score: z.nullable(scoreSchema),
 });
 
 export const fixturesSchema = z.object({ matches: z.array(matchSchema) });
@@ -52,7 +53,7 @@ export const fixturesSchema = z.object({ matches: z.array(matchSchema) });
 export const formResultSchema = z.enum(['W', 'D', 'L']);
 
 export const standingsRowSchema = z.object({
-  position: z.int().positive(),
+  position: z.int().check(z.positive()),
   team: slug,
   played: count,
   won: count,
@@ -62,16 +63,16 @@ export const standingsRowSchema = z.object({
   goalsAgainst: count,
   goalDifference: z.int(),
   points: z.int(),
-  form: z.array(formResultSchema).max(5).nullable(),
+  form: z.nullable(z.array(formResultSchema).check(z.maxLength(5))),
 });
 
 export const standingsSchema = z.object({ rows: z.array(standingsRowSchema) });
 
 export const teamSchema = z.object({
   slug,
-  name: z.string().min(1),
-  shortName: z.string().min(1),
-  code: z.string().regex(/^[A-Z]{3}$/),
+  name: z.string().check(z.minLength(1)),
+  shortName: z.string().check(z.minLength(1)),
+  code: z.string().check(z.regex(/^[A-Z]{3}$/)),
   colors: z.object({ primary: hexColor, secondary: hexColor, text: hexColor }),
 });
 

@@ -1,0 +1,28 @@
+import type { Match } from '@/data/schemas';
+
+/**
+ * A scheduled match whose kickoff passed less than this long ago is probably under way
+ * and our data is just behind, so it still counts as upcoming (the countdown shows LIVE).
+ */
+const IN_PROGRESS_GRACE_MS = 3 * 60 * 60 * 1000;
+
+/**
+ * The next `count` matches to show: live or paused ones first, then scheduled ones by
+ * kickoff. Finished, postponed and cancelled matches are skipped.
+ */
+export function selectUpcoming(
+  matches: Match[],
+  now: number,
+  count: number,
+): Match[] {
+  return matches
+    .filter((m) => {
+      if (m.status === 'live' || m.status === 'paused') return true;
+      return (
+        m.status === 'scheduled' &&
+        Date.parse(m.utcKickoff) > now - IN_PROGRESS_GRACE_MS
+      );
+    })
+    .sort((a, b) => Date.parse(a.utcKickoff) - Date.parse(b.utcKickoff))
+    .slice(0, count);
+}
