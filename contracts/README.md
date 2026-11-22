@@ -28,16 +28,18 @@ venues are the real 2026-27 Premier League.
 - Within `v1`, changes are **additive only**: new files and new fields. Old extensions
   must keep working.
 - Removing or renaming a field, changing a type, making a field nullable, adding an enum
-  value (old clients reject unknown values) or changing what a field means is breaking. It goes to `/v2/`, and `/v1/` keeps being published until old extensions
-  have updated.
+  value (old clients reject unknown values) or changing what a field means is breaking. It
+  goes to `/v2/`, and `/v1/` keeps being published until old extensions have updated.
 - `meta.json` carries `schemaVersion` (the major version, `1` here).
 
 ## `meta.json`
 
-Which competition and season the files describe, and how fresh they are.
-`generatedAt` is when the ingest run finished; `files.{fixtures,standings,teams}.updatedAt`
-is when each file's content last changed, so the client can tell stale data from a quiet
-day. `source` names the upstream provider for debugging only; clients must not branch on it.
+Which competition and season the files describe, and how fresh they are. `generatedAt` is
+when the ingest run happened; `files.{fixtures,standings,teams}.updatedAt` is when each
+file was last published. The worker is stateless and publishes every file on each
+successful run, so today these all equal `generatedAt`; the per-file field leaves room to
+publish files on different schedules later. `source` names the upstream provider for
+debugging only; clients must not branch on it.
 
 ## `fixtures.json`
 

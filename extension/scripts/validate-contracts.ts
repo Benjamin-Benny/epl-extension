@@ -1,5 +1,6 @@
-// Validates every golden file in contracts/examples against its JSON Schema.
-// Run with `pnpm contracts` (Node strips the types natively).
+// Validates JSON files against contracts/schema: the golden files in contracts/examples
+// by default, or the files in the directory given as the first argument (e.g. an ingest
+// run's out/v1/epl). Run with `pnpm contracts [dir]` (Node strips the types natively).
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import process from 'node:process';
@@ -7,6 +8,7 @@ import { Ajv2020 } from 'ajv/dist/2020.js';
 import addFormats from 'ajv-formats';
 
 const contractsDir = join(import.meta.dirname, '..', '..', 'contracts');
+const dataDir = process.argv[2] ?? join(contractsDir, 'examples');
 const readJson = (path: string): unknown =>
   JSON.parse(readFileSync(path, 'utf8'));
 
@@ -23,7 +25,7 @@ for (const schemaFile of schemaFiles) {
   const validate = ajv.compile(
     readJson(join(contractsDir, 'schema', schemaFile)) as object,
   );
-  if (validate(readJson(join(contractsDir, 'examples', `${name}.json`)))) {
+  if (validate(readJson(join(dataDir, `${name}.json`)))) {
     console.log(`ok    ${name}.json`);
   } else {
     failed = true;

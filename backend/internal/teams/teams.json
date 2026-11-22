@@ -1,0 +1,284 @@
+{
+  "teams": [
+    {
+      "slug": "arsenal",
+      "name": "Arsenal",
+      "shortName": "Arsenal",
+      "code": "ARS",
+      "colors": {
+        "primary": "#EF0107",
+        "secondary": "#FFFFFF",
+        "text": "#FFFFFF"
+      },
+      "providerIds": {
+        "footballdata": 57
+      }
+    },
+    {
+      "slug": "aston-villa",
+      "name": "Aston Villa",
+      "shortName": "Aston Villa",
+      "code": "AVL",
+      "colors": {
+        "primary": "#670E36",
+        "secondary": "#95BFE5",
+        "text": "#FFFFFF"
+      },
+      "providerIds": {
+        "footballdata": 58
+      }
+    },
+    {
+      "slug": "bournemouth",
+      "name": "AFC Bournemouth",
+      "shortName": "Bournemouth",
+      "code": "BOU",
+      "colors": {
+        "primary": "#DA291C",
+        "secondary": "#000000",
+        "text": "#FFFFFF"
+      },
+      "providerIds": {
+        "footballdata": 1044
+      }
+    },
+    {
+      "slug": "brentford",
+      "name": "Brentford",
+      "shortName": "Brentford",
+      "code": "BRE",
+      "colors": {
+        "primary": "#E30613",
+        "secondary": "#FFFFFF",
+        "text": "#FFFFFF"
+      },
+      "providerIds": {
+        "footballdata": 402
+      }
+    },
+    {
+      "slug": "brighton",
+      "name": "Brighton & Hove Albion",
+      "shortName": "Brighton",
+      "code": "BHA",
+      "colors": {
+        "primary": "#0057B8",
+        "secondary": "#FFFFFF",
+        "text": "#FFFFFF"
+      },
+      "providerIds": {
+        "footballdata": 397
+      }
+    },
+    {
+      "slug": "chelsea",
+      "name": "Chelsea",
+      "shortName": "Chelsea",
+      "code": "CHE",
+      "colors": {
+        "primary": "#034694",
+        "secondary": "#FFFFFF",
+        "text": "#FFFFFF"
+      },
+      "providerIds": {
+        "footballdata": 61
+      }
+    },
+    {
+      "slug": "coventry",
+      "name": "Coventry City",
+      "shortName": "Coventry",
+      "code": "COV",
+      "colors": {
+        "primary": "#59CBE8",
+        "secondary": "#FFFFFF",
+        "text": "#00205B"
+      },
+      "providerIds": {
+        "footballdata": 1076
+      }
+    },
+    {
+      "slug": "crystal-palace",
+      "name": "Crystal Palace",
+      "shortName": "Crystal Palace",
+      "code": "CRY",
+      "colors": {
+        "primary": "#1B458F",
+        "secondary": "#C4122E",
+        "text": "#FFFFFF"
+      },
+      "providerIds": {
+        "footballdata": 354
+      }
+    },
+    {
+      "slug": "everton",
+      "name": "Everton",
+      "shortName": "Everton",
+      "code": "EVE",
+      "colors": {
+        "primary": "#003399",
+        "secondary": "#FFFFFF",
+        "text": "#FFFFFF"
+      },
+      "providerIds": {
+        "footballdata": 62
+      }
+    },
+    {
+      "slug": "fulham",
+      "name": "Fulham",
+      "shortName": "Fulham",
+      "code": "FUL",
+      "colors": {
+        "primary": "#FFFFFF",
+        "secondary": "#000000",
+        "text": "#000000"
+      },
+      "providerIds": {
+        "footballdata": 63
+      }
+    },
+    {
+      "slug": "hull",
+      "name": "Hull City",
+      "shortName": "Hull",
+      "code": "HUL",
+      "colors": {
+        "primary": "#F5A12D",
+        "secondary": "#000000",
+        "text": "#000000"
+      },
+      "providerIds": {
+        "footballdata": 322
+      }
+    },
+    {
+      "slug": "ipswich",
+      "name": "Ipswich Town",
+      "shortName": "Ipswich",
+      "code": "IPS",
+      "colors": {
+        "primary": "#0044A9",
+        "secondary": "#FFFFFF",
+        "text": "#FFFFFF"
+      },
+      "providerIds": {
+        "footballdata": 349
+      }
+    },
+    {
+      "slug": "leeds",
+      "name": "Leeds United",
+      "shortName": "Leeds",
+      "code": "LEE",
+      "colors": {
+        "primary": "#FFFFFF",
+        "secondary": "#1D428A",
+        "text": "#1D428A"
+      },
+      "providerIds": {
+        "footballdata": 341
+      }
+    },
+    {
+      "slug": "liverpool",
+      "name": "Liverpool",
+      "shortName": "Liverpool",
+      "code": "LIV",
+      "colors": {
+        "primary": "#C8102E",
+        "secondary": "#F6EB61",
+        "text": "#FFFFFF"
+      },
+      "providerIds": {
+        "footballdata": 64
+      }
+    },
+    {
+      "slug": "man-city",
+      "name": "Manchester City",
+      "shortName": "Man City",
+      "code": "MCI",
+      "colors": {
+        "primary": "#6CABDD",
+        "secondary": "#1C2C5B",
+        "text": "#1C2C5B"
+      },
+      "providerIds": {
+        "footballdata": 65
+      }
+    },
+    {
+      "slug": "man-utd",
+      "name": "Manchester United",
+      "shortName": "Man Utd",
+      "code": "MUN",
+      "colors": {
+        "primary": "#DA291C",
+        "secondary": "#FBE122",
+        "text": "#FFFFFF"
+      },
+      "providerIds": {
+        "footballdata": 66
+      }
+    },
+    {
+      "slug": "newcastle",
+      "name": "Newcastle United",
+      "shortName": "Newcastle",
+      "code": "NEW",
+      "colors": {
+        "primary": "#241F20",
+        "secondary": "#FFFFFF",
+        "text": "#FFFFFF"
+      },
+      "providerIds": {
+        "footballdata": 67
+      }
+    },
+    {
+      "slug": "nottingham-forest",
+      "name": "Nottingham Forest",
+      "shortName": "Nott'm Forest",
+      "code": "NFO",
+      "colors": {
+        "primary": "#DD0000",
+        "secondary": "#FFFFFF",
+        "text": "#FFFFFF"
+      },
+      "providerIds": {
+        "footballdata": 351
+      }
+    },
+    {
+      "slug": "sunderland",
+      "name": "Sunderland",
+      "shortName": "Sunderland",
+      "code": "SUN",
+      "colors": {
+        "primary": "#EB172B",
+        "secondary": "#FFFFFF",
+        "text": "#FFFFFF"
+      },
+      "providerIds": {
+        "footballdata": 71
+      }
+    },
+    {
+      "slug": "tottenham",
+      "name": "Tottenham Hotspur",
+      "shortName": "Spurs",
+      "code": "TOT",
+      "colors": {
+        "primary": "#FFFFFF",
+        "secondary": "#132257",
+        "text": "#132257"
+      },
+      "providerIds": {
+        "footballdata": 73
+      }
+    }
+  ]
+}

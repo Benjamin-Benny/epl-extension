@@ -2,11 +2,16 @@
 
 EXT := extension
 OUT := $(CURDIR)/out
+E2E_OUT := $(OUT)/test-run
 
-.PHONY: help dev test contracts lint fmt build install
+# Load secrets and settings from .env when present (CI sets them as env vars instead).
+-include .env
+export FOOTBALL_DATA_TOKEN FOOTBALL_DATA_BASE_URL INGEST_INTERVAL
+
+.PHONY: help dev ingest-once test contracts lint fmt build install
 
 help: ## List targets
-	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-10s %s\n", $$1, $$2}'
+	@grep -E '^[a-z-]+:.*## ' $(MAKEFILE_LIST) | awk -F ':.*## ' '{printf "  %-12s %s\n", $$1, $$2}'
 
 # Reinstall extension deps whenever the lockfile or package.json changes.
 $(EXT)/node_modules/.modules.yaml: $(EXT)/package.json $(EXT)/pnpm-lock.yaml
@@ -15,16 +20,22 @@ $(EXT)/node_modules/.modules.yaml: $(EXT)/package.json $(EXT)/pnpm-lock.yaml
 
 install: $(EXT)/node_modules/.modules.yaml ## Install extension dependencies
 
-dev: install ## Run ingest once into ./out, then start the extension dev server
-	cd backend && go run ./cmd/ingest --once --out $(OUT)
+dev: ingest-once ## Run ingest once into ./out, then start the extension dev server
 	pnpm -C $(EXT) dev
+
+ingest-once: install ## Fetch real data into ./out/v1/epl and validate it against the schemas
+	cd backend && go run ./cmd/ingest --once --out $(OUT)
+	pnpm -C $(EXT) contracts $(OUT)/v1/epl
 
 test: contracts ## Go tests + extension tests + contract validation
 	cd backend && go test ./...
 	pnpm -C $(EXT) test
 
-contracts: install ## Validate contracts/examples against contracts/schema
+contracts: install ## Validate golden files and a fake-provider ingest run against the schemas
 	pnpm -C $(EXT) contracts
+	rm -rf $(E2E_OUT)
+	cd backend && INGEST_E2E_OUT=$(E2E_OUT) go test -count=1 -run '^TestOnceOutput$$' ./cmd/ingest
+	pnpm -C $(EXT) contracts $(E2E_OUT)/v1/epl
 
 lint: install ## golangci-lint + eslint + prettier check + type check
 	cd backend && golangci-lint run

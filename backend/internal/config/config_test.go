@@ -1,36 +1,57 @@
 package config
 
-import "testing"
+import (
+	"testing"
+	"time"
+)
 
 func TestLoad(t *testing.T) {
-	env := map[string]string{"FOOTBALL_DATA_TOKEN": "secret"}
-	getenv := func(k string) string { return env[k] }
+	base := map[string]string{"FOOTBALL_DATA_TOKEN": "secret"}
 
 	tests := []struct {
 		name    string
 		args    []string
+		env     map[string]string
 		want    Config
 		wantErr bool
 	}{
 		{
-			name: "once with default out",
+			name: "once with defaults",
 			args: []string{"--once"},
-			want: Config{Mode: ModeOnce, OutDir: "out", FootballDataToken: "secret"},
+			want: Config{Mode: ModeOnce, OutDir: "out", Interval: 15 * time.Minute, FootballDataToken: "secret"},
 		},
 		{
-			name: "loop with custom out",
+			name: "loop with custom out, interval and base url",
 			args: []string{"--loop", "--out", "/tmp/data"},
-			want: Config{Mode: ModeLoop, OutDir: "/tmp/data", FootballDataToken: "secret"},
+			env: map[string]string{
+				"INGEST_INTERVAL":        "5m",
+				"FOOTBALL_DATA_BASE_URL": "http://localhost:9999/v4",
+			},
+			want: Config{
+				Mode: ModeLoop, OutDir: "/tmp/data", Interval: 5 * time.Minute,
+				FootballDataBaseURL: "http://localhost:9999/v4", FootballDataToken: "secret",
+			},
 		},
 		{name: "both modes", args: []string{"--once", "--loop"}, wantErr: true},
 		{name: "no mode", args: nil, wantErr: true},
 		{name: "empty out", args: []string{"--once", "--out", ""}, wantErr: true},
 		{name: "unknown flag", args: []string{"--once", "--nope"}, wantErr: true},
+		{name: "missing token", args: []string{"--once"}, env: map[string]string{"FOOTBALL_DATA_TOKEN": ""}, wantErr: true},
+		{name: "bad interval", args: []string{"--once"}, env: map[string]string{"INGEST_INTERVAL": "soon"}, wantErr: true},
+		{name: "interval too short", args: []string{"--once"}, env: map[string]string{"INGEST_INTERVAL": "10s"}, wantErr: true},
+		{name: "relative base url", args: []string{"--once"}, env: map[string]string{"FOOTBALL_DATA_BASE_URL": "/v4"}, wantErr: true},
 	}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
-			got, err := Load(tt.args, getenv)
+			env := map[string]string{}
+			for k, v := range base {
+				env[k] = v
+			}
+			for k, v := range tt.env {
+				env[k] = v
+			}
+			got, err := Load(tt.args, func(k string) string { return env[k] })
 			if tt.wantErr {
 				if err == nil {
 					t.Fatalf("Load(%v) = %+v, want error", tt.args, got)

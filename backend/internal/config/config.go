@@ -5,6 +5,8 @@ import (
 	"flag"
 	"fmt"
 	"io"
+	"net/url"
+	"time"
 )
 
 // Mode selects how the ingest worker runs.
@@ -17,11 +19,19 @@ const (
 	ModeLoop Mode = "loop"
 )
 
+const (
+	defaultInterval = 15 * time.Minute
+	minInterval     = time.Minute
+)
+
 // Config is the validated runtime configuration of the ingest worker.
 type Config struct {
-	Mode              Mode
-	OutDir            string
-	FootballDataToken string
+	Mode     Mode
+	OutDir   string
+	Interval time.Duration // time between runs in loop mode
+	// FootballDataBaseURL overrides the API base URL; empty means the provider default.
+	FootballDataBaseURL string
+	FootballDataToken   string
 }
 
 // Load parses command-line args (without the program name) and reads the
@@ -51,9 +61,35 @@ func Load(args []string, getenv func(string) string) (Config, error) {
 		return Config{}, errors.New("--out must not be empty")
 	}
 
+	token := getenv("FOOTBALL_DATA_TOKEN")
+	if token == "" {
+		return Config{}, errors.New("FOOTBALL_DATA_TOKEN is not set (see .env.example)")
+	}
+
+	interval := defaultInterval
+	if s := getenv("INGEST_INTERVAL"); s != "" {
+		d, err := time.ParseDuration(s)
+		if err != nil {
+			return Config{}, fmt.Errorf("INGEST_INTERVAL: %w", err)
+		}
+		if d < minInterval {
+			return Config{}, fmt.Errorf("INGEST_INTERVAL must be at least %s, got %s", minInterval, d)
+		}
+		interval = d
+	}
+
+	baseURL := getenv("FOOTBALL_DATA_BASE_URL")
+	if baseURL != "" {
+		if u, err := url.Parse(baseURL); err != nil || u.Scheme == "" || u.Host == "" {
+			return Config{}, fmt.Errorf("FOOTBALL_DATA_BASE_URL %q is not an absolute URL", baseURL)
+		}
+	}
+
 	return Config{
-		Mode:              mode,
-		OutDir:            *out,
-		FootballDataToken: getenv("FOOTBALL_DATA_TOKEN"),
+		Mode:                mode,
+		OutDir:              *out,
+		Interval:            interval,
+		FootballDataBaseURL: baseURL,
+		FootballDataToken:   token,
 	}, nil
 }
