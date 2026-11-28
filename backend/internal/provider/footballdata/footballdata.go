@@ -273,7 +273,7 @@ func matchStatus(s string) (contract.MatchStatus, error) {
 	switch s {
 	case "SCHEDULED", "TIMED":
 		return contract.StatusScheduled, nil
-	case "IN_PLAY":
+	case "IN_PLAY", "LIVE", "EXTRA_TIME", "PENALTY_SHOOTOUT":
 		return contract.StatusLive, nil
 	case "PAUSED", "SUSPENDED":
 		return contract.StatusPaused, nil
@@ -288,8 +288,9 @@ func matchStatus(s string) (contract.MatchStatus, error) {
 	}
 }
 
-// seasonName turns season dates into our season name: "2026-27", or "2026" for a
-// season inside one calendar year.
+// seasonName turns season dates into our season name, "2026-27". Contract v1 only
+// has cross-year seasons, so a season inside one calendar year is an error rather
+// than a name every client would reject.
 func seasonName(s apiSeason) (string, error) {
 	start, err := time.Parse(time.DateOnly, s.StartDate)
 	if err != nil {
@@ -300,7 +301,7 @@ func seasonName(s apiSeason) (string, error) {
 		return "", fmt.Errorf("season end date: %w", err)
 	}
 	if start.Year() == end.Year() {
-		return fmt.Sprintf("%d", start.Year()), nil
+		return "", fmt.Errorf("single-year season %d is not supported by contract v1", start.Year())
 	}
 	return fmt.Sprintf("%d-%02d", start.Year(), end.Year()%100), nil
 }

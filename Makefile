@@ -49,10 +49,5 @@ fmt: install ## Format Go and extension code
 	pnpm -C $(EXT) format
 
 build: install ## Ingest binary + store zip (needs WXT_DATA_BASE_URL=<public R2 URL>/v1)
-	@case "$(WXT_DATA_BASE_URL)" in \
-	  https://*) ;; \
-	  *) echo "make build: set WXT_DATA_BASE_URL to the public https data URL, e.g." >&2; \
-	     echo "  make build WXT_DATA_BASE_URL=https://pub-xxxx.r2.dev/v1" >&2; exit 1 ;; \
-	esac
-	cd backend && go build -o bin/ingest ./cmd/ingest
 	pnpm -C $(EXT) zip
+	cd backend && go build -o bin/ingest ./cmd/ingest

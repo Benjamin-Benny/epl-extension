@@ -11,7 +11,7 @@
   "scripts": {
     "dev": "wxt",
     "build": "wxt build",
-    "zip": "wxt zip",
+    "zip": "node scripts/check-release-url.ts && wxt zip",
     "test": "vitest run",
     "lint": "eslint . && prettier --check . && tsc --noEmit",
     "format": "prettier --write .",

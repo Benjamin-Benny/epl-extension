@@ -116,7 +116,7 @@ func (c *Client) do(ctx context.Context, u string, v any) error {
 
 	if resp.StatusCode != http.StatusOK {
 		_, _ = io.Copy(io.Discard, resp.Body)
-		return &statusError{code: resp.StatusCode, retryAfter: parseRetryAfter(resp.Header.Get("Retry-After"), time.Now())}
+		return &statusError{code: resp.StatusCode, retryAfter: retryAfter(resp.Header, time.Now())}
 	}
 	if err := json.NewDecoder(resp.Body).Decode(v); err != nil {
 		return fmt.Errorf("decode response: %w", err)
@@ -146,6 +146,15 @@ func (c *Client) backoff(attempt int, err error) time.Duration {
 		d = se.retryAfter
 	}
 	return d
+}
+
+// retryAfter is how long the server asks us to wait: Retry-After, or else
+// football-data's X-RequestCounter-Reset (seconds until its per-minute counter resets).
+func retryAfter(h http.Header, now time.Time) time.Duration {
+	if d := parseRetryAfter(h.Get("Retry-After"), now); d > 0 {
+		return d
+	}
+	return parseRetryAfter(h.Get("X-RequestCounter-Reset"), now)
 }
 
 // parseRetryAfter reads a Retry-After header (seconds or HTTP date), capped at

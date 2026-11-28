@@ -260,6 +260,69 @@ func TestParseRetryAfter(t *testing.T) {
 	}
 }
 
+func TestRetryAfterHeaders(t *testing.T) {
+	now := time.Now()
+	tests := []struct {
+		name   string
+		header http.Header
+		want   time.Duration
+	}{
+		{"none", http.Header{}, 0},
+		{"retry-after", http.Header{"Retry-After": {"5"}}, 5 * time.Second},
+		{"counter reset", http.Header{"X-Requestcounter-Reset": {"42"}}, 42 * time.Second},
+		{"retry-after wins", http.Header{"Retry-After": {"5"}, "X-Requestcounter-Reset": {"42"}}, 5 * time.Second},
+	}
+	for _, tt := range tests {
+		if got := retryAfter(tt.header, now); got != tt.want {
+			t.Errorf("%s: retryAfter() = %v, want %v", tt.name, got, tt.want)
+		}
+	}
+}
+
+func TestBackoff(t *testing.T) {
+	c := New(token, nil, Options{BaseBackoff: 2 * time.Second})
+	for attempt := 2; attempt <= maxAttempts; attempt++ {
+		base := 2 * time.Second << (attempt - 2)
+		if got := c.backoff(attempt, errors.New("reset")); got < base/2 || got > base {
+			t.Errorf("backoff(%d, transport error) = %v, want in [%v, %v]", attempt, got, base/2, base)
+		}
+		rateLimited := &statusError{code: http.StatusTooManyRequests, retryAfter: time.Minute}
+		if got := c.backoff(attempt, rateLimited); got != time.Minute {
+			t.Errorf("backoff(%d, Retry-After 1m) = %v, want 1m", attempt, got)
+		}
+	}
+}
+
+func TestLimiterSpacesConcurrentCalls(t *testing.T) {
+	const interval, calls = 20 * time.Millisecond, 4
+	l := &limiter{interval: interval}
+	start := time.Now()
+	errs := make(chan error, calls)
+	for range calls {
+		go func() { errs <- l.wait(context.Background()) }()
+	}
+	for range calls {
+		if err := <-errs; err != nil {
+			t.Fatalf("wait() error: %v", err)
+		}
+	}
+	if elapsed, want := time.Since(start), (calls-1)*interval; elapsed < want {
+		t.Errorf("%d calls took %v, want at least %v", calls, elapsed, want)
+	}
+}
+
+func TestLimiterRespectsCancel(t *testing.T) {
+	l := &limiter{interval: time.Hour}
+	ctx, cancel := context.WithCancel(context.Background())
+	if err := l.wait(ctx); err != nil {
+		t.Fatalf("first wait() error: %v", err)
+	}
+	cancel()
+	if err := l.wait(ctx); !errors.Is(err, context.Canceled) {
+		t.Errorf("wait() after cancel = %v, want context.Canceled", err)
+	}
+}
+
 func TestParseForm(t *testing.T) {
 	str := func(s string) *string { return &s }
 	tests := []struct {
@@ -287,7 +350,6 @@ func TestSeasonName(t *testing.T) {
 	}{
 		{"2026-08-22", "2027-05-30", "2026-27"},
 		{"2099-08-01", "2100-05-30", "2099-00"},
-		{"2026-03-01", "2026-11-30", "2026"},
 	}
 	for _, tt := range tests {
 		got, err := seasonName(apiSeason{StartDate: tt.start, EndDate: tt.end})
@@ -295,15 +357,22 @@ func TestSeasonName(t *testing.T) {
 			t.Errorf("seasonName(%s, %s) = %q, %v; want %q", tt.start, tt.end, got, err, tt.want)
 		}
 	}
-	if _, err := seasonName(apiSeason{StartDate: "nope", EndDate: "2027-05-30"}); err == nil {
-		t.Error("seasonName with bad date succeeded, want error")
+	for _, bad := range []apiSeason{
+		{StartDate: "nope", EndDate: "2027-05-30"},
+		{StartDate: "2026-03-01", EndDate: "2026-11-30"},
+	} {
+		if got, err := seasonName(bad); err == nil {
+			t.Errorf("seasonName(%+v) = %q, want error", bad, got)
+		}
 	}
 }
 
 func TestMatchStatus(t *testing.T) {
 	tests := map[string]contract.MatchStatus{
 		"SCHEDULED": contract.StatusScheduled, "TIMED": contract.StatusScheduled,
-		"IN_PLAY": contract.StatusLive, "PAUSED": contract.StatusPaused,
+		"IN_PLAY": contract.StatusLive, "LIVE": contract.StatusLive,
+		"EXTRA_TIME": contract.StatusLive, "PENALTY_SHOOTOUT": contract.StatusLive,
+		"PAUSED":    contract.StatusPaused,
 		"SUSPENDED": contract.StatusPaused, "FINISHED": contract.StatusFinished,
 		"AWARDED": contract.StatusFinished, "POSTPONED": contract.StatusPostponed,
 		"CANCELLED": contract.StatusCancelled,
@@ -313,7 +382,7 @@ func TestMatchStatus(t *testing.T) {
 			t.Errorf("matchStatus(%q) = %q, %v; want %q", in, got, err, want)
 		}
 	}
-	if _, err := matchStatus("EXTRA_TIME"); err == nil {
-		t.Error("matchStatus(EXTRA_TIME) succeeded, want error")
+	if _, err := matchStatus("HALF_TIME_ISH"); err == nil {
+		t.Error("matchStatus(HALF_TIME_ISH) succeeded, want error")
 	}
 }
