@@ -32,3 +32,4 @@ out/
 *.log
 .env
 .env.local
+prompts/phase-1/reference/
