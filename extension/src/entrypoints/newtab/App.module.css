@@ -1,0 +1,119 @@
+/*
+ * The background photo is scaled like `cover` and anchored bottom-left. Where the
+ * content sits (the upper 60% of the window) the players reach about 56% of the
+ * viewport height to the right when height decides the scale, or 28% of the width on
+ * very wide windows. --players-edge keeps the content clear of them.
+ */
+.page {
+  --players-edge: min(max(56vh, 28vw), 42vw);
+
+  position: relative;
+  isolation: isolate; /* keeps the scene's z-index: -1 above the body background */
+  display: grid;
+  grid-template-columns: var(--players-edge) minmax(0, 1fr) minmax(
+      17.5rem,
+      22.5rem
+    );
+  grid-template-areas: 'players main side';
+  gap: var(--space-6);
+  min-height: 100vh;
+  padding: var(--space-6) var(--space-7) var(--space-6) 0;
+}
+
+.scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      to bottom,
+      rgb(18 6 43 / 30%) 0%,
+      transparent 35%,
+      transparent 70%,
+      rgb(10 4 24 / 45%) 100%
+    ),
+    url('@/assets/hero/stadium.webp') left bottom / cover no-repeat,
+    var(--color-page);
+}
+
+.main {
+  grid-area: main;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 640px;
+  justify-self: center;
+  /* Leaves room for the search bar (prompt 04) a third of the way down. */
+  padding-top: max(var(--space-7), 14vh);
+}
+
+.side {
+  grid-area: side;
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  max-height: calc(100vh - 2 * var(--space-6));
+  min-height: 0;
+}
+
+.side > * {
+  min-height: 0;
+  overflow: auto;
+}
+
+.updated {
+  font-size: var(--text-s);
+  color: var(--color-text-secondary);
+}
+
+.alert {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+}
+
+.alertText {
+  color: var(--color-text);
+}
+
+.retry {
+  flex: none;
+  padding: var(--space-2) var(--space-4);
+  font-weight: 600;
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.retry:hover {
+  border-color: var(--color-text-secondary);
+}
+
+.skeletonStack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+}
+
+/* Narrow windows: the table moves under the fixtures, beside the players. */
+@media (width < 1200px) {
+  .page {
+    grid-template-columns: var(--players-edge) minmax(0, 1fr);
+    grid-template-areas:
+      'players main'
+      'players side';
+    grid-template-rows: auto 1fr;
+    padding-right: var(--space-6);
+  }
+
+  .side {
+    max-height: none;
+    width: 100%;
+    max-width: 640px;
+    justify-self: center;
+  }
+}

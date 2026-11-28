@@ -35,7 +35,7 @@ right.
 
 ## Design direction (decided)
 
-The reference is the user's mockup, `prompts/phase-1/reference/mockup.png` (kept locally and git-ignored, because it shows real players).
+The reference is the user's mockup, `prompts/phase-1/reference/mockup.png` (kept locally and git-ignored; the cut background that ships is in `extension/src/assets/hero/`).
 - **Night stadium scene:** a deep purple to violet sky, floodlights, the pitch and
   crowd along the bottom, and football players on the left.
 - **Search** sits in the centre as a large white pill.
@@ -43,17 +43,14 @@ The reference is the user's mockup, `prompts/phase-1/reference/mockup.png` (kept
 - **Our additions:** a countdown hero and the next fixtures, in the open space below
   the search.
 
-**What we must not copy from the mockup.** It is AI-generated and shows real,
-recognisable players in real club kits with club crests, plus Premier League and Google
-logos. A store listing with real people's likenesses or club and league trademarks
-risks rejection and takedowns. So:
-- No Premier League, club, Google or sponsor logos or crests. Teams show as a
-  colour chip and a name.
-- Players are **original, non-identifiable figures**: stylised silhouettes or
-  illustrations with generic kits in neutral colours, no real faces, names or numbers.
-  The figures come from an SVG we draw ourselves, or a photo the user supplies and
-  has a licence for, dropped into `src/assets/hero/`. Nothing is generated from or
-  traced over real people.
+**Players and branding (decided by the user).** The background uses the user's own
+mockup image with real players, cut free of the browser UI and logos. The user accepts
+the Chrome Web Store risk this carries (likeness and club-kit rules may lead to
+rejection). Still:
+- No Premier League, Google or sponsor logos added by us, and no club crests in the UI.
+  Teams show as a colour chip and a name.
+- The image lives in `extension/src/assets/hero/` and can be swapped for a licensed
+  photo without code changes.
 - The page doesn't name a search engine and doesn't show the mockup's shortcut row
   (Chrome's own shortcuts need the `topSites` permission; out of scope).
 - Every colour goes through CSS custom properties, so a later theme is a small change.

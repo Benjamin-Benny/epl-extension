@@ -16,12 +16,10 @@ their contents.
 - Full-bleed and fixed behind the content, drawn in layers:
   - a purple-to-violet sky gradient with a pink glow on the horizon;
   - floodlights and a stadium stand along the bottom right, and the pitch at the bottom;
-  - a group of 3 to 5 original football player figures on the left.
-- Draw it as one optimised SVG (or SVG plus CSS gradients). If the user supplies a
-  licensed photo instead, use it as a WebP of at most 300 kB, with the same layers as
-  the fallback.
-- The figures must not be recognisable people: silhouettes or flat illustration, generic
-  kits, no crests, numbers or names.
+  - the group of players on the left.
+- Cut it from the user's mockup: remove the browser UI, the logo, the search box,
+  the shortcuts and the table card, filling those areas with the surrounding sky. Save it
+  as a WebP of at most 300 kB.
 - Content stays readable over the scene: a scrim or gradient behind the text areas,
   and AA contrast measured against the busiest part of the background behind them.
 - Make the scene behave like a cover image: fill the window from 1024 to 2560 wide,

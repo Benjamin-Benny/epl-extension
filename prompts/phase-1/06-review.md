@@ -20,8 +20,8 @@ Check specifically:
    data. Try each by serving hand-edited JSON.
 5. **Accessibility**: contrast (measure, do not guess), keyboard use, table semantics,
    no `aria-live` ticking every second, reduced motion.
-6. **Likeness and branding**: no recognisable real players, club crests, kits with
-   sponsors, or Premier League or Google logos anywhere in the page or assets. List
+6. **Branding**: no Premier League or Google logos and no club crests in the UI (the
+   background photo of players is a deliberate user decision). List
    any hard-coded colours that bypass the tokens.
 7. **Standards**: lint clean, no `any`, no non-null assertions, tests that would catch
    regressions, bundle size sensible.

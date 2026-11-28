@@ -1,4 +1,6 @@
 import type { StandingsRow, Team } from '@/data/schemas';
+import { Card } from '@/ui/Card';
+import styles from './Standings.module.css';
 
 interface Props {
   rows: StandingsRow[];
@@ -8,9 +10,8 @@ interface Props {
 export function Standings({ rows, teams }: Props) {
   const showForm = rows.some((r) => r.form !== null);
   return (
-    <section aria-labelledby="standings-heading">
-      <h2 id="standings-heading">Table</h2>
-      <table>
+    <Card title="Table">
+      <table className={styles.table}>
         <thead>
           <tr>
             <th scope="col">#</th>
@@ -61,6 +62,6 @@ export function Standings({ rows, teams }: Props) {
           })}
         </tbody>
       </table>
-    </section>
+    </Card>
   );
 }

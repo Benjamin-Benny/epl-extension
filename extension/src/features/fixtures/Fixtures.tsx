@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import type { Match, Team } from '@/data/schemas';
 import { formatKickoff } from '@/lib/time';
 import { useNow } from '@/lib/useNow';
+import { Card } from '@/ui/Card';
 import { Countdown } from './Countdown';
 import { selectUpcoming } from './selectUpcoming';
 
@@ -21,16 +22,14 @@ export function Fixtures({ matches, teams }: Props) {
 
   if (!next) {
     return (
-      <section aria-labelledby="fixtures-heading">
-        <h2 id="fixtures-heading">Next matches</h2>
+      <Card title="Next matches">
         <p>No matches in the next 30 days.</p>
-      </section>
+      </Card>
     );
   }
 
   return (
-    <section aria-labelledby="fixtures-heading">
-      <h2 id="fixtures-heading">Next matches</h2>
+    <Card title="Next matches">
       <p>
         {name(next.home)} v {name(next.away)}:{' '}
         <Countdown
@@ -50,6 +49,6 @@ export function Fixtures({ matches, teams }: Props) {
           </li>
         ))}
       </ol>
-    </section>
+    </Card>
   );
 }

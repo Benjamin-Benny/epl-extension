@@ -1,0 +1,69 @@
+/*
+ * Design tokens. Components use these custom properties only, never raw colours, so a
+ * later theme is a change here. Every text colour meets WCAG AA (4.5:1) on
+ * --color-surface even over pure white (a floodlight): text 10.7, secondary 7.5,
+ * muted 5.8, accent 5.0, live 4.75, error 5.4, stale 7.5.
+ */
+:root {
+  /* Night-sky palette taken from the background scene. */
+  --color-page: #12062b;
+  --color-surface: rgb(20 8 46 / 80%);
+  --color-surface-raised: rgb(255 255 255 / 8%);
+  --color-border: rgb(255 255 255 / 14%);
+  --color-scrim: rgb(12 4 30 / 55%);
+
+  --color-text: #ffffff;
+  --color-text-secondary: #ddd3f5;
+  --color-text-muted: #c4b9e4;
+
+  --color-accent: #ff8cc4;
+  --color-live: #ff8a9c;
+  --color-error: #ff9d9d;
+  --color-stale: #ffd27a;
+
+  --color-field: #ffffff;
+  --color-field-text: #1f1235;
+  --color-field-placeholder: #5f5578;
+
+  /* Spacing (4px grid). */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+
+  --radius-s: 6px;
+  --radius-m: 12px;
+  --radius-l: 18px;
+  --radius-pill: 999px;
+
+  /* Type. */
+  --font-display:
+    'Oswald Variable', 'Arial Narrow', 'Roboto Condensed', sans-serif;
+  --font-text:
+    'Inter Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --text-xs: 0.75rem;
+  --text-s: 0.875rem;
+  --text-m: 1rem;
+  --text-l: 1.25rem;
+  --text-xl: 1.75rem;
+  --text-display: clamp(3rem, 6.5vw, 5.5rem);
+
+  --shadow-card: 0 12px 40px rgb(0 0 0 / 35%);
+  --blur-card: 14px;
+
+  --motion-fast: 120ms;
+  --motion-medium: 240ms;
+  --motion-slow: 1.4s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --motion-fast: 0ms;
+    --motion-medium: 0ms;
+    --motion-slow: 0ms;
+  }
+}
