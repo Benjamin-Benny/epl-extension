@@ -26,3 +26,25 @@ export function selectUpcoming(
     .sort((a, b) => Date.parse(a.utcKickoff) - Date.parse(b.utcKickoff))
     .slice(0, count);
 }
+
+/**
+ * The matches listed after `hero`: upcoming ones as in selectUpcoming, plus postponed
+ * ones whose original kickoff is still ahead, so users see that they moved.
+ */
+export function selectFollowing(
+  matches: Match[],
+  hero: Match,
+  now: number,
+  count: number,
+): Match[] {
+  const upcoming = new Set(selectUpcoming(matches, now, matches.length));
+  return matches
+    .filter(
+      (m) =>
+        m.id !== hero.id &&
+        (upcoming.has(m) ||
+          (m.status === 'postponed' && Date.parse(m.utcKickoff) > now)),
+    )
+    .sort((a, b) => Date.parse(a.utcKickoff) - Date.parse(b.utcKickoff))
+    .slice(0, count);
+}
