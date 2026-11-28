@@ -10,7 +10,7 @@
   position: relative;
   isolation: isolate; /* keeps the scene's z-index: -1 above the body background */
   display: grid;
-  --side-width: clamp(17.5rem, 25vw, 22.5rem);
+  --side-width: clamp(17.5rem, 25vw, 25rem);
 
   grid-template-columns: var(--players-edge) minmax(0, 1fr) var(--side-width);
   grid-template-areas: 'players main side';
@@ -59,7 +59,6 @@
 
 .side > * {
   min-height: 0;
-  overflow: auto;
 }
 
 .updated {

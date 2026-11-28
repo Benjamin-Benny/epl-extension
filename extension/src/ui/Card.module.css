@@ -7,8 +7,18 @@
   backdrop-filter: blur(var(--blur-card));
 }
 
-.heading {
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.header:has(.heading) {
   margin-bottom: var(--space-4);
+}
+
+.heading {
   font-size: var(--text-l);
   text-transform: uppercase;
 }

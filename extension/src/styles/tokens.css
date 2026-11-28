@@ -8,6 +8,8 @@
   /* Night-sky palette taken from the background scene. */
   --color-page: #12062b;
   --color-surface: rgb(20 8 46 / 80%);
+  /* Opaque stand-in for --color-surface, for sticky table headers. */
+  --color-surface-solid: #1e0f40;
   --color-surface-raised: rgb(255 255 255 / 8%);
   --color-border: rgb(255 255 255 / 14%);
   --color-scrim: rgb(12 4 30 / 55%);
@@ -20,6 +22,8 @@
   --color-live: #ff8a9c;
   --color-error: #ff9d9d;
   --color-stale: #ffd27a;
+  --color-zone-top: #7fd8ff;
+  --color-zone-bottom: #ff8a9c;
 
   --color-field: #ffffff;
   --color-field-text: #1f1235;

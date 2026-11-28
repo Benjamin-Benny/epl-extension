@@ -1,28 +1,186 @@
-/* Interim table styling; prompt 03 redesigns the table. */
+/* The card keeps its heading and legend; only the rows scroll, under a sticky header. */
+.card {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  max-height: 100%;
+}
+
+.wrap {
+  min-height: 0;
+  overflow-y: auto;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  container-type: inline-size;
+}
+
 .table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
   font-size: var(--text-s);
   font-variant-numeric: tabular-nums;
 }
 
-.table th,
-.table td {
-  padding: var(--space-1) var(--space-2);
-  text-align: right;
-  border-bottom: 1px solid var(--color-border);
+.colPos {
+  width: 1.75rem;
 }
 
-.table th[scope='row'] {
-  text-align: left;
-  font-weight: 500;
+.colNum {
+  width: 1.75rem;
+}
+
+.colGd {
+  width: 2.5rem;
+}
+
+.colPts {
+  width: 2.25rem;
+}
+
+.colForm {
+  width: 6.25rem;
+}
+
+.table th,
+.table td {
+  padding: var(--space-2) var(--space-1);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.table tbody tr + tr > * {
+  border-top: 1px solid var(--color-border);
 }
 
 .table thead th {
-  font-weight: 500;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  padding-top: 0;
+  font-size: var(--text-xs);
+  font-weight: 600;
   color: var(--color-text-muted);
+  background: var(--color-surface-solid);
+  box-shadow: inset 0 -1px 0 var(--color-border);
 }
 
-.table thead th:nth-child(2) {
-  text-align: left;
+.teamHead,
+.team {
+  text-align: left !important;
+}
+
+.team {
+  overflow: hidden;
+  padding-left: var(--space-2) !important;
+  font-weight: 500;
+}
+
+.team > * {
+  max-width: 100%;
+}
+
+.pos {
+  text-align: center !important;
+  color: var(--color-text-secondary);
+}
+
+.pts {
+  font-weight: 700;
+}
+
+/* Zone markers: a bar at the start of the row, explained by the legend. */
+.table tbody tr[data-zone] > .pos {
+  box-shadow: inset 3px 0 0 var(--zone-color);
+}
+
+[data-zone='champions-league'] {
+  --zone-color: var(--color-zone-top);
+}
+
+[data-zone='relegation'] {
+  --zone-color: var(--color-zone-bottom);
+}
+
+.formHead {
+  text-align: center !important;
+}
+
+.form {
+  text-align: center !important;
+}
+
+.result {
+  display: inline-block;
+  width: 1.05rem;
+  margin: 0 1px;
+  border-radius: 3px;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  line-height: 1.05rem;
+  text-align: center;
+  color: var(--color-page);
+}
+
+.result[data-result='W'] {
+  background: var(--color-zone-top);
+}
+
+.result[data-result='D'] {
+  background: var(--color-text-muted);
+}
+
+.result[data-result='L'] {
+  background: var(--color-zone-bottom);
+}
+
+/* When space is tight, drop won/drawn/lost (and form) before anything else. */
+@container (width < 19rem) {
+  .wdl,
+  .colForm,
+  .formHead,
+  .form {
+    display: none;
+  }
+}
+
+.toggle {
+  padding: var(--space-1) var(--space-3);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-secondary);
+  background: var(--color-surface-raised);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+}
+
+.toggle:hover {
+  color: var(--color-text);
+  border-color: var(--color-text-secondary);
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1) var(--space-4);
+  margin-top: var(--space-3);
+  padding: 0;
+  font-size: var(--text-xs);
+  color: var(--color-text-secondary);
+  list-style: none;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.legend li::before {
+  width: 3px;
+  height: 0.9rem;
+  border-radius: 2px;
+  background: var(--zone-color);
+  content: '';
 }
